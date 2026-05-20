@@ -1,26 +1,467 @@
 @import "tailwindcss";
 
+/* ============================================================
+   Design tokens
+   ============================================================ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #fafafa;
+  --bg-secondary: #f0f2f5;
+  --surface: #ffffff;
+
+  --accent-primary: #6366f1;
+  --accent-secondary: #ec4899;
+  --accent-tertiary: #10b981;
+  --accent-warm: #f59e0b;
+
+  --text-primary: #0a0a0a;
+  --text-secondary: #525252;
+  --text-muted: #a3a3a3;
+  --border-soft: rgba(0, 0, 0, 0.06);
+
+  --clay-light: rgba(255, 255, 255, 0.9);
+  --clay-dark: rgba(163, 177, 198, 0.4);
+
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-surface: var(--surface);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-tertiary: var(--accent-tertiary);
+  --color-accent-warm: var(--accent-warm);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-serif), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================================
+   Base
+   ============================================================ */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html,
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+::selection {
+  background: rgba(99, 102, 241, 0.25);
+  color: var(--text-primary);
+}
+
+/* Focus rings — visible & gentle */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   Typography
+   ============================================================ */
+.font-display {
+  font-family: var(--font-serif), Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+.text-gradient-shimmer {
+  background: linear-gradient(
+    110deg,
+    var(--accent-primary) 0%,
+    var(--accent-secondary) 35%,
+    var(--accent-tertiary) 70%,
+    var(--accent-primary) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 8s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ============================================================
+   Claymorphism
+   ============================================================ */
+.clay {
+  background: var(--bg-secondary);
+  border-radius: 28px;
+  box-shadow:
+    20px 20px 60px rgba(163, 177, 198, 0.4),
+    -20px -20px 60px rgba(255, 255, 255, 0.9),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.5),
+    inset -2px -2px 4px rgba(163, 177, 198, 0.15);
+  transition: transform 400ms var(--ease-spring),
+    box-shadow 400ms var(--ease-spring);
+}
+
+.clay-sm {
+  background: var(--bg-secondary);
+  border-radius: 18px;
+  box-shadow:
+    8px 8px 20px rgba(163, 177, 198, 0.35),
+    -8px -8px 20px rgba(255, 255, 255, 0.85),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.5),
+    inset -1px -1px 2px rgba(163, 177, 198, 0.12);
+  transition: transform 400ms var(--ease-spring),
+    box-shadow 400ms var(--ease-spring);
+}
+
+.clay-hover:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    24px 24px 70px rgba(163, 177, 198, 0.45),
+    -24px -24px 70px rgba(255, 255, 255, 0.95),
+    inset 3px 3px 6px rgba(255, 255, 255, 0.65),
+    inset -3px -3px 6px rgba(163, 177, 198, 0.2);
+}
+
+.clay-inset {
+  background: var(--bg-secondary);
+  border-radius: 18px;
+  box-shadow:
+    inset 6px 6px 14px rgba(163, 177, 198, 0.35),
+    inset -6px -6px 14px rgba(255, 255, 255, 0.9);
+}
+
+.clay-button {
+  background: linear-gradient(145deg, #ffffff, #e8eaef);
+  border-radius: 999px;
+  box-shadow:
+    8px 8px 18px rgba(163, 177, 198, 0.4),
+    -6px -6px 16px rgba(255, 255, 255, 0.95),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.7);
+  transition: transform 280ms var(--ease-spring),
+    box-shadow 280ms var(--ease-spring);
+}
+
+.clay-button:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    10px 10px 22px rgba(163, 177, 198, 0.5),
+    -8px -8px 20px rgba(255, 255, 255, 1),
+    inset 2px 2px 3px rgba(255, 255, 255, 0.8);
+}
+
+.clay-button:active {
+  transform: translateY(0);
+  box-shadow:
+    inset 4px 4px 10px rgba(163, 177, 198, 0.4),
+    inset -4px -4px 10px rgba(255, 255, 255, 0.9);
+}
+
+/* Mobile: tone down shadows */
+@media (max-width: 768px) {
+  .clay,
+  .clay-sm,
+  .clay-button {
+    box-shadow:
+      10px 10px 26px rgba(163, 177, 198, 0.28),
+      -10px -10px 26px rgba(255, 255, 255, 0.75),
+      inset 1px 1px 2px rgba(255, 255, 255, 0.45),
+      inset -1px -1px 2px rgba(163, 177, 198, 0.1);
+  }
+}
+
+/* ============================================================
+   Liquid Glass
+   ============================================================ */
+.glass {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 12px 40px rgba(0, 0, 0, 0.1);
+}
+
+.glass-refraction {
+  filter: url(#liquid-glass-refraction);
+}
+
+/* ============================================================
+   Gradient mesh background blobs
+   ============================================================ */
+.mesh-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.5;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.mesh-indigo {
+  background: radial-gradient(
+    circle at center,
+    var(--accent-primary),
+    transparent 60%
+  );
+}
+
+.mesh-pink {
+  background: radial-gradient(
+    circle at center,
+    var(--accent-secondary),
+    transparent 60%
+  );
+}
+
+.mesh-mint {
+  background: radial-gradient(
+    circle at center,
+    var(--accent-tertiary),
+    transparent 60%
+  );
+}
+
+.mesh-amber {
+  background: radial-gradient(
+    circle at center,
+    var(--accent-warm),
+    transparent 60%
+  );
+}
+
+/* ============================================================
+   Animated underline
+   ============================================================ */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--accent-primary),
+    var(--accent-secondary)
+  );
+  border-radius: 2px;
+  transform: translateX(-50%);
+  transition: width 350ms var(--ease-spring);
+}
+
+.nav-link:hover::after,
+.nav-link[data-active="true"]::after {
+  width: 70%;
+}
+
+/* ============================================================
+   Pulsing dot — current role
+   ============================================================ */
+.pulse-dot {
+  position: relative;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: var(--accent-tertiary);
+  border-radius: 50%;
+}
+
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: var(--accent-tertiary);
+  opacity: 0.4;
+  animation: pulse 2s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   Custom cursor
+   ============================================================ */
+.cursor-glass {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px) saturate(160%);
+  -webkit-backdrop-filter: blur(8px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 4px 12px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 240ms var(--ease-spring),
+    height 240ms var(--ease-spring),
+    background 240ms ease;
+  mix-blend-mode: normal;
+}
+
+.cursor-glass.is-hover {
+  width: 56px;
+  height: 56px;
+  background: rgba(99, 102, 241, 0.18);
+  border-color: rgba(99, 102, 241, 0.4);
+}
+
+@media (hover: none), (max-width: 768px) {
+  .cursor-glass {
+    display: none;
+  }
+}
+
+/* ============================================================
+   Scroll snap (optional, gentle proximity)
+   ============================================================ */
+.scroll-snap-y {
+  scroll-snap-type: y proximity;
+}
+
+.scroll-snap-section {
+  scroll-snap-align: start;
+}
+
+/* ============================================================
+   Fluid typography helpers
+   ============================================================ */
+.h-display {
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.h-section {
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.h-card {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+/* ============================================================
+   Skeleton / loading shimmer
+   ============================================================ */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-secondary) 0%,
+    rgba(255, 255, 255, 0.6) 50%,
+    var(--bg-secondary) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.6s linear infinite;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ============================================================
+   Floating animation (used by mesh blobs)
+   ============================================================ */
+.float-slow {
+  animation: float-slow 18s ease-in-out infinite;
+}
+
+.float-slower {
+  animation: float-slow 26s ease-in-out infinite reverse;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(40px, -30px) scale(1.06);
+  }
+  66% {
+    transform: translate(-30px, 40px) scale(0.96);
+  }
+}
+
+/* ============================================================
+   Marquee (achievements carousel — graceful CSS fallback)
+   ============================================================ */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
 }
