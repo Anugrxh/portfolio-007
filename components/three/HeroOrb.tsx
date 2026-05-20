@@ -171,7 +171,7 @@ function GlassOrb({ mobile }: { mobile: boolean }) {
   );
 }
 
-export default function HeroOrb() {
+export default function HeroOrb({ active = true }: { active?: boolean }) {
   const mobile = useIsMobile();
 
   return (
@@ -185,6 +185,7 @@ export default function HeroOrb() {
         powerPreference: "high-performance",
       }}
       style={{ background: "transparent" }}
+      frameloop={active ? "always" : "never"}
     >
       <ambientLight intensity={0.4} />
       <directionalLight

@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import Counter from "@/components/Counter";
 import SectionTitle from "@/components/SectionTitle";
+import { useInViewMount } from "@/hooks/useInViewMount";
 
 const AboutShape = dynamic(() => import("@/components/three/AboutShape"), {
   ssr: false,
@@ -22,6 +23,9 @@ const stats = [
 ];
 
 export default function About() {
+  const [shapeRef, shapeMounted, shapeInView] =
+    useInViewMount<HTMLDivElement>();
+
   return (
     <section
       id="about"
@@ -54,8 +58,8 @@ export default function About() {
                   opacity: 0.45,
                 }}
               />
-              <div className="relative h-full w-full">
-                <AboutShape />
+              <div ref={shapeRef} className="relative h-full w-full">
+                {shapeMounted && <AboutShape active={shapeInView} />}
               </div>
             </div>
           </motion.div>

@@ -55,13 +55,16 @@ function PaperPlane({
   );
 }
 
-export default function PaperPlanes() {
+export default function PaperPlanes({
+  active = true,
+}: { active?: boolean } = {}) {
   return (
     <Canvas
       dpr={[1, 2]}
       camera={{ position: [0, 0, 5], fov: 50 }}
       style={{ background: "transparent" }}
       gl={{ antialias: true, alpha: true }}
+      frameloop={active ? "always" : "never"}
     >
       <ambientLight intensity={0.7} />
       <directionalLight position={[3, 5, 4]} intensity={0.9} />

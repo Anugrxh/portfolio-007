@@ -14,6 +14,7 @@ import { useIsMobile } from "@/hooks/useReducedMotion";
 interface Props {
   onSelect?: (s: Skill) => void;
   selected?: string | null;
+  active?: boolean;
 }
 
 function fibonacciSphere(samples: number, radius: number) {
@@ -122,7 +123,11 @@ function GalaxyContent({ onSelect, selected }: Props) {
   );
 }
 
-export default function SkillsGalaxy({ onSelect, selected }: Props) {
+export default function SkillsGalaxy({
+  onSelect,
+  selected,
+  active = true,
+}: Props) {
   const mobile = useIsMobile();
   return (
     <Canvas
@@ -130,6 +135,7 @@ export default function SkillsGalaxy({ onSelect, selected }: Props) {
       camera={{ position: [0, 0, 6.5], fov: 42 }}
       style={{ background: "transparent" }}
       gl={{ antialias: true, alpha: true }}
+      frameloop={active ? "always" : "never"}
     >
       <ambientLight intensity={1.1} />
       <Suspense fallback={null}>

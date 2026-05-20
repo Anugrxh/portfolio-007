@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { ArrowRight, Download, Mouse } from "lucide-react";
 import { personal } from "@/lib/data";
+import { useInViewMount } from "@/hooks/useInViewMount";
 
 const HeroOrb = dynamic(() => import("@/components/three/HeroOrb"), {
   ssr: false,
@@ -15,6 +16,8 @@ const HeroOrb = dynamic(() => import("@/components/three/HeroOrb"), {
 });
 
 export default function Hero() {
+  const [orbRef, orbMounted, orbInView] = useInViewMount<HTMLDivElement>();
+
   return (
     <section
       id="top"
@@ -61,8 +64,9 @@ export default function Hero() {
         }}
         className="pointer-events-none absolute inset-0 z-0 md:pointer-events-auto"
         aria-hidden
+        ref={orbRef}
       >
-        <HeroOrb />
+        {orbMounted && <HeroOrb active={orbInView} />}
       </motion.div>
 
       {/* Soft left-side gradient so headline text stays legible on mobile and

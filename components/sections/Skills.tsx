@@ -5,6 +5,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import SectionTitle from "@/components/SectionTitle";
+import { useInViewMount } from "@/hooks/useInViewMount";
 import {
   categoryMeta,
   projects,
@@ -35,6 +36,8 @@ const categories: SkillCategory[] = [
 
 export default function Skills() {
   const [selected, setSelected] = useState<Skill | null>(null);
+  const [galaxyRef, galaxyMounted, galaxyInView] =
+    useInViewMount<HTMLDivElement>();
 
   const related = selected
     ? projects.filter((p) =>
@@ -69,11 +72,15 @@ export default function Skills() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="clay relative h-[420px] overflow-hidden md:h-[520px] lg:col-span-3"
+            ref={galaxyRef}
           >
-            <SkillsGalaxy
-              selected={selected?.name ?? null}
-              onSelect={setSelected}
-            />
+            {galaxyMounted && (
+              <SkillsGalaxy
+                selected={selected?.name ?? null}
+                onSelect={setSelected}
+                active={galaxyInView}
+              />
+            )}
             <div className="pointer-events-none absolute bottom-3 left-4 text-[10px] uppercase tracking-[0.16em] text-text-muted">
               Drag · Click
             </div>

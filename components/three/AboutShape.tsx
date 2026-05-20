@@ -83,7 +83,7 @@ function Satellites() {
   );
 }
 
-export default function AboutShape() {
+export default function AboutShape({ active = true }: { active?: boolean }) {
   const mobile = useIsMobile();
   return (
     <Canvas
@@ -91,6 +91,7 @@ export default function AboutShape() {
       camera={{ position: [0, 0, 4.5], fov: 42 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       style={{ background: "transparent" }}
+      frameloop={active ? "always" : "never"}
     >
       <ambientLight intensity={0.5} />
       <directionalLight position={[3, 4, 5]} intensity={1.1} />

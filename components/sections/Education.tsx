@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { GraduationCap } from "lucide-react";
 import SectionTitle from "@/components/SectionTitle";
+import { useInViewMount } from "@/hooks/useInViewMount";
 import { education } from "@/lib/data";
 
 const EducationOrbit = dynamic(
@@ -19,6 +20,9 @@ const EducationOrbit = dynamic(
 );
 
 export default function Education() {
+  const [orbitRef, orbitMounted, orbitInView] =
+    useInViewMount<HTMLDivElement>();
+
   return (
     <section
       id="education"
@@ -62,8 +66,8 @@ export default function Education() {
                   opacity: 0.4,
                 }}
               />
-              <div className="relative h-full w-full">
-                <EducationOrbit />
+              <div ref={orbitRef} className="relative h-full w-full">
+                {orbitMounted && <EducationOrbit active={orbitInView} />}
               </div>
             </div>
           </motion.div>

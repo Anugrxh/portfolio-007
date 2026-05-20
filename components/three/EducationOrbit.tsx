@@ -93,7 +93,9 @@ function Caps() {
   );
 }
 
-export default function EducationOrbit() {
+export default function EducationOrbit({
+  active = true,
+}: { active?: boolean } = {}) {
   const mobile = useIsMobile();
   return (
     <Canvas
@@ -101,6 +103,7 @@ export default function EducationOrbit() {
       camera={{ position: [0, 0, 5.5], fov: 42 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       style={{ background: "transparent" }}
+      frameloop={active ? "always" : "never"}
     >
       <ambientLight intensity={0.55} />
       <directionalLight position={[3, 4, 5]} intensity={1.15} />

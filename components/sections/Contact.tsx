@@ -7,6 +7,7 @@ import { Check, Copy, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons/Brands";
 import { personal } from "@/lib/data";
 import ContactForm from "@/components/ContactForm";
+import { useInViewMount } from "@/hooks/useInViewMount";
 
 const PaperPlanes = dynamic(
   () => import("@/components/three/PaperPlanes"),
@@ -15,6 +16,8 @@ const PaperPlanes = dynamic(
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
+  const [planesRef, planesMounted, planesInView] =
+    useInViewMount<HTMLDivElement>();
 
   const copyEmail = async () => {
     try {
@@ -32,8 +35,11 @@ export default function Contact() {
       className="relative isolate overflow-hidden py-24 md:py-32"
     >
       {/* 3D paper planes drifting in background */}
-      <div className="pointer-events-none absolute inset-0 -z-10 opacity-60">
-        <PaperPlanes />
+      <div
+        ref={planesRef}
+        className="pointer-events-none absolute inset-0 -z-10 opacity-60"
+      >
+        {planesMounted && <PaperPlanes active={planesInView} />}
       </div>
 
       <div
